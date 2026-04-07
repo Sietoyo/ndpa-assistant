@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-04-06T21:23:22.888856+00:00",
+  "project_name": "NDPA 2023 Q&A Assistant",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "data_dir": "data",
+  "vectorstore_dir": "vectorstore",
+  "pdf_glob": "*.pdf",
+  "settings": {
+    "chunk_size": 950,
+    "chunk_overlap": 180,
+    "min_chunk_size": 220,
+    "text_preview_chars": 180,
+    "max_subsection_markers": 12
+  },
+  "totals": {
+    "pdf_count": 1,
+    "page_count": 43,
+    "segment_count": 92,
+    "chunk_count": 190
+  },
+  "files": [
+    {
+      "source_name": "Nigeria-Data-Protection-Act-2023.pdf",
+      "source_file": "data\\Nigeria-Data-Protection-Act-2023.pdf",
+      "page_count": 43,
+      "segment_count": 92,
+      "section_segment_count": 91,
+      "chunk_count": 190,
+      "extraction_methods": {
+        "pdfplumber": 43
+      }
+    }
+  ],
+  "metadata_fields_stored_per_chunk": [
+    "source",
+    "source_file",
+    "source_name",
+    "page",
+    "page_number",
+    "page_start",
+    "page_end",
+    "page_span",
+    "segment_type",
+    "segment_id",
+    "chunk_id",
+    "chunk_index_within_segment",
+    "chunk_char_count",
+    "section_number",
+    "section_heading",
+    "section_title",
+    "part_heading",
+    "chapter_heading",
+    "subsection_markers",
+    "text_preview"
+  ],
+  "notes": [
+    "Extraction uses pdfplumber with per-page PyMuPDF fallback when stronger.",
+    "Segments are built using heuristic detection of PART/CHAPTER and section headings.",
+    "Chunking is section-aware first, then character-window chunking with overlap.",
+    "Section detection is heuristic and should be validated against the actual NDPA PDF output."
+  ]
+}
