@@ -1,5 +1,9 @@
 # NDPA 2023 Q&A Assistant
 
+## Live demo
+
+[Open the hosted app](https://ndpa-assistant-4sdfc9nuvmfszc5qbuofeb.streamlit.app/)
+
 A retrieval-augmented AI assistant that answers plain-English questions about the **Nigeria Data Protection Act, 2023** using the text of the Act itself.
 
 ## What it does
