@@ -1,6 +1,9 @@
 # NDPA 2023 Q&A Assistant
 
 ## Live demo
+## Screenshot
+
+![NDPA 2023 Q&A Assistant screenshot](assets/ndpa-assistant-demo.png)
 
 [Open the hosted app](https://ndpa-assistant-4sdfc9nuvmfszc5qbuofeb.streamlit.app/)
 
