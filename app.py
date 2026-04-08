@@ -208,8 +208,6 @@ def clean_source_preview(text: str, max_chars: int) -> str:
     if not cleaned:
         return ""
 
-    # If chunk starts mid-word or with a clipped lowercase fragment,
-    # trim to the next likely readable boundary.
     if cleaned and cleaned[0].islower():
         boundary_matches = [
             cleaned.find(". "),
@@ -470,7 +468,7 @@ def build_query_variants(query: str) -> List[str]:
                 f'"{subject}" definition NDPA 2023',
                 f'"{subject}" means NDPA 2023',
                 f'Section interpretation "{subject}" NDPA 2023',
-                f'{subject} definition Nigeria Data Protection Act 2023',
+                f"{subject} definition Nigeria Data Protection Act 2023",
             ]
         )
 
@@ -843,6 +841,7 @@ def generate_answer(client: genai.Client, query: str, context_block: str) -> str
         )
     except genai_errors.ClientError as exc:
         message = str(exc).strip() or "Gemini request failed."
+
         if "api key" in message.lower():
             return (
                 "Gemini API configuration error. Please check your GEMINI_API_KEY "
@@ -850,10 +849,16 @@ def generate_answer(client: genai.Client, query: str, context_block: str) -> str
                 "This is not legal advice."
             )
 
-        if "quota" in message.lower() or "rate" in message.lower():
+        if (
+            "quota" in message.lower()
+            or "rate" in message.lower()
+            or "503" in message.lower()
+            or "unavailable" in message.lower()
+            or "high demand" in message.lower()
+        ):
             return (
-                "Gemini is temporarily unavailable because the request limit was reached. "
-                "Please try again shortly.\n\n"
+                "The AI model is temporarily unavailable due to high demand. "
+                "Please try again in a moment.\n\n"
                 "This is not legal advice."
             )
 
